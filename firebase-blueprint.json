@@ -1,0 +1,167 @@
+{
+  "entities": {
+    "Student": {
+      "title": "Student",
+      "description": "Student basic information",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "studentId": { "type": "string" },
+        "citizenId": { "type": "string" },
+        "title": { "type": "string" },
+        "firstName": { "type": "string" },
+        "lastName": { "type": "string" },
+        "gender": { "type": "string" },
+        "classroom": { "type": "string" },
+        "number": { "type": "number" },
+        "phone": { "type": "string" },
+        "birthDate": { "type": "string" },
+        "academicYear": { "type": "string" },
+        "status": { "type": "string" },
+        "parentName": { "type": "string" },
+        "parentRelationship": { "type": "string" },
+        "parentPhone": { "type": "string" }
+      },
+      "required": ["id", "studentId", "firstName", "lastName", "classroom"]
+    },
+    "StudentScreening": {
+      "title": "StudentScreening",
+      "description": "Individual screening results",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "studentId": { "type": "string" },
+        "date": { "type": "string" },
+        "assessor": { "type": "string" },
+        "learningScore": { "type": "number" },
+        "healthScore": { "type": "number" },
+        "financialScore": { "type": "number" },
+        "safetyScore": { "type": "number" },
+        "behaviorScore": { "type": "number" },
+        "specialTalent": { "type": "string" },
+        "screeningGroup": { "type": "string" },
+        "notes": { "type": "string" }
+      },
+      "required": ["id", "studentId", "date"]
+    },
+    "HomeVisit": {
+      "title": "HomeVisit",
+      "description": "Home visit record (นร.01)",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "studentId": { "type": "string" },
+        "date": { "type": "string" },
+        "assessor": { "type": "string" },
+        "informant": { "type": "string" },
+        "relationship": { "type": "string" },
+        "familyStatus": { "type": "string" },
+        "familyIncome": { "type": "number" },
+        "visitResultGroup": { "type": "string" }
+      },
+      "required": ["id", "studentId", "date"]
+    },
+    "SDQRecord": {
+      "title": "SDQRecord",
+      "description": "SDQ assessment record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "studentId": { "type": "string" },
+        "date": { "type": "string" },
+        "academicYear": { "type": "string" },
+        "term": { "type": "string" },
+        "prosocialScore": { "type": "number" },
+        "totalDifficulties": { "type": "string" }
+      },
+      "required": ["id", "studentId", "date"]
+    },
+    "EQRecord": {
+      "title": "EQRecord",
+      "description": "EQ assessment record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "studentId": { "type": "string" },
+        "date": { "type": "string" },
+        "totalScore": { "type": "number" },
+        "interpretation": { "type": "string" }
+      },
+      "required": ["id", "studentId", "date"]
+    },
+    "StudentCase": {
+      "title": "StudentCase",
+      "description": "Case tracking for students",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "studentId": { "type": "string" },
+        "issueType": { "type": "string" },
+        "severity": { "type": "string" },
+        "status": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "studentId", "issueType", "status"]
+    },
+    "AppLog": {
+      "title": "AppLog",
+      "description": "Application action logs",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "action": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "details": { "type": "string" }
+      },
+      "required": ["id", "timestamp", "action"]
+    },
+    "SystemConfig": {
+      "title": "SystemConfig",
+      "description": "Global system configuration",
+      "type": "object",
+      "properties": {
+        "systemName": { "type": "string" },
+        "schoolName": { "type": "string" },
+        "academicYear": { "type": "string" },
+        "academicTerm": { "type": "string" }
+      },
+      "required": ["systemName", "schoolName"]
+    }
+  },
+  "firestore": {
+    "students": {
+      "schema": "Student",
+      "description": "Students collection"
+    },
+    "screenings": {
+      "schema": "StudentScreening",
+      "description": "Screenings collection"
+    },
+    "homevisits": {
+      "schema": "HomeVisit",
+      "description": "Home visits collection"
+    },
+    "sdq": {
+      "schema": "SDQRecord",
+      "description": "SDQ records collection"
+    },
+    "eq": {
+      "schema": "EQRecord",
+      "description": "EQ records collection"
+    },
+    "cases": {
+      "schema": "StudentCase",
+      "description": "Student cases collection"
+    },
+    "logs": {
+      "schema": "AppLog",
+      "description": "Sync and action logs"
+    },
+    "config": {
+      "schema": "SystemConfig",
+      "description": "Singleton configuration document"
+    }
+  }
+}

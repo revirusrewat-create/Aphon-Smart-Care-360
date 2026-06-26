@@ -1,0 +1,85 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Reuseable helpers
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // Role helpers (Add specific teacher/admin logic if needed)
+    function isOwner(data) {
+      return isSignedIn() && (data.userEmail == request.auth.token.email || data.ownerId == request.auth.uid);
+    }
+
+    // 1. Students
+    function isValidStudent(data) {
+      return data.studentId is string && data.firstName is string && data.firstName.size() <= 100;
+    }
+
+    match /students/{studentId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && isValidStudent(incoming());
+      allow update: if isSignedIn() && isValidStudent(incoming());
+      allow delete: if isSignedIn(); // Add admin check if needed
+    }
+
+    // 2. Screenings
+    match /screenings/{screeningId} {
+      allow read: if isSignedIn();
+      allow create, update: if isSignedIn() && incoming().studentId is string;
+      allow delete: if isSignedIn();
+    }
+
+    // 3. Home Visits
+    match /homevisits/{visitId} {
+      allow read: if isSignedIn();
+      allow create, update: if isSignedIn() && incoming().studentId is string;
+      allow delete: if isSignedIn();
+    }
+
+    // 4. SDQ / EQ
+    match /sdq/{id} {
+      allow read: if isSignedIn();
+      allow create, update: if isSignedIn();
+    }
+    match /eq/{id} {
+      allow read: if isSignedIn();
+      allow create, update: if isSignedIn();
+    }
+
+    // 5. Cases
+    match /cases/{caseId} {
+      allow read: if isSignedIn();
+      allow create, update: if isSignedIn();
+    }
+
+    // 6. Logs
+    match /logs/{logId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn();
+    }
+
+    // 7. System Config
+    match /config/{configId} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn(); 
+    }
+  }
+}

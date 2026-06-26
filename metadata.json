@@ -1,0 +1,11 @@
+{
+  "name": "Remix: Aphon Smart Care 360",
+  "description": "ระบบดูแลช่วยเหลือนักเรียน พร้อมระบบบันทึกแบบคัดกรอง เยี่ยมบ้าน SDQ EQ และซิงค์ข้อมูลลง Google Sheets แบบเรียลไทม์",
+  "requestFramePermissions": [
+    "geolocation",
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
